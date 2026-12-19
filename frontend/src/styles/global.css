@@ -27,7 +27,7 @@
   --radius-card: 16px;
   --radius-pill: 9999px;
   --shell-width: 440px;
-  --shell-pad-y: 20px;
+  --shell-pad-y: 6px;
 }
 
 [data-theme='dark'] {
@@ -119,7 +119,7 @@ img {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-shell);
-  border-radius: 22px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
