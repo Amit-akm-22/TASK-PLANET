@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Sparkles } from 'lucide-react';
+import { ArrowRight, AtSign, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import AuthLayout from '../components/AuthLayout';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
 
@@ -81,46 +82,44 @@ export default function Signup() {
   };
 
   return (
-    <main className="auth-page">
-      <div className="auth-brand">
-        <div className="auth-brand__badge">
-          <Sparkles size={28} />
+    <AuthLayout
+      mode="signup"
+      title="Join TaskPlanet"
+      subtitle="Create your account to post, like, comment & earn points"
+      heading="Create Account"
+      subheading="Set up your creator profile in seconds"
+    >
+      {error && (
+        <div className="alert alert--error" role="alert">
+          <span>{error}</span>
         </div>
-        <h1 className="auth-brand__title">Join TaskPlanet</h1>
-        <p className="auth-brand__subtitle">
-          Create your account to post, like, comment &amp; earn points
-        </p>
-      </div>
+      )}
 
-      <section className="auth-card" aria-label="Signup form">
-        <h2 className="auth-card__heading">Create Account</h2>
-
-        {error && (
-          <div className="alert alert--error" role="alert">
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-field">
-            <label htmlFor="signup-name">Full Name</label>
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        <div className="form-field">
+          <label htmlFor="signup-name">Full Name</label>
+          <div className="input-wrap">
+            <User size={16} className="input-leading-icon" />
             <input
               id="signup-name"
               type="text"
-              className="input-control"
+              className="input-control input-control--with-icon"
               value={form.name}
               onChange={handleChange('name')}
               placeholder="Amit Manmode"
               required
             />
           </div>
+        </div>
 
-          <div className="form-field">
-            <label htmlFor="signup-username">Username</label>
+        <div className="form-field">
+          <label htmlFor="signup-username">Username</label>
+          <div className="input-wrap">
+            <AtSign size={16} className="input-leading-icon" />
             <input
               id="signup-username"
               type="text"
-              className="input-control"
+              className="input-control input-control--with-icon"
               value={form.username}
               onChange={handleChange('username')}
               placeholder="amitmatorx"
@@ -128,13 +127,16 @@ export default function Signup() {
               required
             />
           </div>
+        </div>
 
-          <div className="form-field">
-            <label htmlFor="signup-email">Email</label>
+        <div className="form-field">
+          <label htmlFor="signup-email">Email</label>
+          <div className="input-wrap">
+            <Mail size={16} className="input-leading-icon" />
             <input
               id="signup-email"
               type="email"
-              className="input-control"
+              className="input-control input-control--with-icon"
               value={form.email}
               onChange={handleChange('email')}
               placeholder="you@example.com"
@@ -142,37 +144,41 @@ export default function Signup() {
               required
             />
           </div>
+        </div>
 
-          <div className="form-field">
-            <label htmlFor="signup-password">Password</label>
-            <div className="input-wrap">
-              <input
-                id="signup-password"
-                type={showPassword ? 'text' : 'password'}
-                className="input-control input-control--with-toggle"
-                value={form.password}
-                onChange={handleChange('password')}
-                placeholder="At least 6 characters"
-                autoComplete="new-password"
-                required
-              />
-              <button
-                type="button"
-                className="password-toggle-btn"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
+        <div className="form-field">
+          <label htmlFor="signup-password">Password</label>
+          <div className="input-wrap">
+            <Lock size={16} className="input-leading-icon" />
+            <input
+              id="signup-password"
+              type={showPassword ? 'text' : 'password'}
+              className="input-control input-control--with-icon input-control--with-toggle"
+              value={form.password}
+              onChange={handleChange('password')}
+              placeholder="At least 6 characters"
+              autoComplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
           </div>
+        </div>
 
-          <div className="form-field">
-            <label htmlFor="signup-confirm">Confirm Password</label>
+        <div className="form-field">
+          <label htmlFor="signup-confirm">Confirm Password</label>
+          <div className="input-wrap">
+            <Lock size={16} className="input-leading-icon" />
             <input
               id="signup-confirm"
               type={showPassword ? 'text' : 'password'}
-              className="input-control"
+              className="input-control input-control--with-icon"
               value={form.confirmPassword}
               onChange={handleChange('confirmPassword')}
               placeholder="Re-enter your password"
@@ -180,20 +186,21 @@ export default function Signup() {
               required
             />
           </div>
+        </div>
 
-          <button
-            type="submit"
-            className="btn btn--primary auth-submit-btn"
-            disabled={submitting}
-          >
-            {submitting ? 'Creating account...' : 'Sign Up'}
-          </button>
-        </form>
+        <button
+          type="submit"
+          className="btn btn--primary auth-submit-btn"
+          disabled={submitting}
+        >
+          <span>{submitting ? 'Creating account...' : 'Sign Up'}</span>
+          {!submitting && <ArrowRight size={17} />}
+        </button>
+      </form>
 
-        <p className="auth-footer">
-          Already have an account? <Link to="/login">Log In</Link>
-        </p>
-      </section>
-    </main>
+      <p className="auth-footer">
+        Already have an account? <Link to="/login">Log In</Link>
+      </p>
+    </AuthLayout>
   );
 }
