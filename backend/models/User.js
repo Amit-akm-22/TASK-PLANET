@@ -49,6 +49,16 @@ const userSchema = new mongoose.Schema(
       default: '',
       select: false,
     },
+    following: {
+      type: [
+        {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'User',
+        },
+      ],
+      default: [],
+      select: false,
+    },
   },
   {
     timestamps: true,

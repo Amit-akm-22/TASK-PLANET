@@ -408,6 +408,27 @@ test('Full-stack API suite: Auth, Posts, Cloudinary upload, Likes, Comments, Pro
     const userPostsRes = await aliceAgent.get(`/api/users/${aliceUser._id}/posts`);
     assert.equal(userPostsRes.status, 200);
     assert.equal(userPostsRes.body.posts.length, 1);
+
+    const suggestionsRes = await aliceAgent.get('/api/users/suggestions');
+    assert.equal(suggestionsRes.status, 200);
+    assert.equal(suggestionsRes.body.users.length, 1);
+    assert.equal(suggestionsRes.body.users[0]._id, bobUser._id);
+    assert.equal(suggestionsRes.body.users[0].isFollowing, false);
+
+    const selfFollow = await aliceAgent.post(`/api/users/${aliceUser._id}/follow`);
+    assert.equal(selfFollow.status, 400);
+
+    const followBob = await aliceAgent.post(`/api/users/${bobUser._id}/follow`);
+    assert.equal(followBob.status, 200);
+    assert.equal(followBob.body.following, true);
+
+    const suggestionsAfterFollow = await aliceAgent.get('/api/users/suggestions');
+    assert.equal(suggestionsAfterFollow.status, 200);
+    assert.equal(suggestionsAfterFollow.body.users[0].isFollowing, true);
+
+    const unfollowBob = await aliceAgent.post(`/api/users/${bobUser._id}/follow`);
+    assert.equal(unfollowBob.status, 200);
+    assert.equal(unfollowBob.body.following, false);
   });
 
   await t.test('Logout clears cookie and invalidates session', async () => {

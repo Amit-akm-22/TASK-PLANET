@@ -24,4 +24,14 @@ export const userService = {
     });
     return res.data;
   },
+
+  async getSuggestions(limit = 12) {
+    const res = await api.get('/users/suggestions', { params: { limit } });
+    return res.data;
+  },
+
+  async toggleFollow(id) {
+    const res = await api.post(`/users/${id}/follow`);
+    return res.data;
+  },
 };

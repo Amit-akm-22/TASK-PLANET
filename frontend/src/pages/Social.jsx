@@ -7,6 +7,7 @@ import CreatePost from '../components/CreatePost';
 import PostCard from '../components/PostCard';
 import CommentModal from '../components/CommentModal';
 import LikesModal from '../components/LikesModal';
+import SuggestedUsers from '../components/SuggestedUsers';
 import BottomNavigation from '../components/BottomNavigation';
 import { PostSkeletonList } from '../components/LoadingSkeleton';
 import { postService } from '../services/postService';
@@ -257,6 +258,8 @@ export default function Social() {
             </button>
           ))}
         </div>
+
+        {!searchInput.trim() && <SuggestedUsers showToast={showToast} />}
 
         {/* Feed Body */}
         {loading ? (

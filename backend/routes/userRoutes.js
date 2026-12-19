@@ -1,6 +1,8 @@
 const express = require('express');
 const {
   searchUsers,
+  getSuggestedUsers,
+  toggleFollow,
   getUserById,
   updateProfile,
   getUserPosts,
@@ -13,8 +15,10 @@ const router = express.Router();
 router.use(protect);
 
 router.get('/search', searchUsers);
+router.get('/suggestions', getSuggestedUsers);
 router.put('/profile', upload.single('avatar'), updateProfile);
 router.get('/:id', getUserById);
 router.get('/:id/posts', getUserPosts);
+router.post('/:id/follow', toggleFollow);
 
 module.exports = router;

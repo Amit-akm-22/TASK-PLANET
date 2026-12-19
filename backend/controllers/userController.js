@@ -232,8 +232,104 @@ async function getUserPosts(req, res, next) {
   }
 }
 
+/**
+ * GET /api/users/suggestions?limit=12
+ * Returns real community users from MongoDB (excluding the current user), prioritizing unfollowed users.
+ */
+async function getSuggestedUsers(req, res, next) {
+  try {
+    const limit = Math.min(25, Math.max(1, parseInt(req.query.limit, 10) || 12));
+
+    const currentUser = await User.findById(req.user._id).select('+following').lean();
+    const followingSet = new Set(
+      (currentUser?.following || []).map((id) => id.toString())
+    );
+
+    const candidates = await User.find({ _id: { $ne: req.user._id } })
+      .select('_id name username avatar createdAt')
+      .sort({ createdAt: -1 })
+      .limit(limit * 2)
+      .lean();
+
+    const users = candidates
+      .map((u) => ({
+        ...u,
+        isFollowing: followingSet.has(u._id.toString()),
+      }))
+      .sort((a, b) => Number(a.isFollowing) - Number(b.isFollowing))
+      .slice(0, limit);
+
+    return res.status(200).json({
+      success: true,
+      users,
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+/**
+ * POST /api/users/:id/follow
+ * Atomically toggles follow/unfollow for a target user inside the users collection.
+ */
+async function toggleFollow(req, res, next) {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid user ID.',
+      });
+    }
+
+    if (id === req.user._id.toString()) {
+      return res.status(400).json({
+        success: false,
+        message: 'You cannot follow yourself.',
+      });
+    }
+
+    const targetExists = await User.exists({ _id: id });
+    if (!targetExists) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found.',
+      });
+    }
+
+    const targetObjectId = new mongoose.Types.ObjectId(id);
+    let following = false;
+
+    let updated = await User.findOneAndUpdate(
+      { _id: req.user._id, following: targetObjectId },
+      { $pull: { following: targetObjectId } },
+      { new: true }
+    ).select('+following');
+
+    if (!updated) {
+      updated = await User.findOneAndUpdate(
+        { _id: req.user._id, following: { $ne: targetObjectId } },
+        { $addToSet: { following: targetObjectId } },
+        { new: true }
+      ).select('+following');
+      following = true;
+    }
+
+    return res.status(200).json({
+      success: true,
+      following,
+      followingCount: updated?.following?.length || 0,
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   searchUsers,
+  getSuggestedUsers,
+  toggleFollow,
   getUserById,
   updateProfile,
   getUserPosts,
