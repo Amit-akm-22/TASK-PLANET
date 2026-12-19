@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Rewards Icon">
+  <defs>
+    <linearGradient id="gRew" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" /><stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <style>
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+      .ico { animation: float 3s ease-in-out 1.2s infinite; }
+    </style>
+  </defs>
+  <g class="ico">
+    <rect x="2" y="5" width="40" height="36" rx="12" fill="#064e3b" />
+    <rect x="2" y="2" width="40" height="36" rx="12" fill="url(#gRew)" />
+    <path d="M22 10 L25 18 L33 20 L25 22.5 L22 30 L19 22.5 L11 20 L19 18 Z" fill="#ffffff" />
+  </g>
+</svg>

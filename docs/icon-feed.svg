@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Feed Icon">
+  <defs>
+    <linearGradient id="gFeed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#087cf0" />
+    </linearGradient>
+    <style>
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+      .ico { animation: float 3s ease-in-out 0.4s infinite; }
+    </style>
+  </defs>
+  <g class="ico">
+    <rect x="2" y="5" width="40" height="36" rx="12" fill="#1e3a8a" />
+    <rect x="2" y="2" width="40" height="36" rx="12" fill="url(#gFeed)" />
+    <path d="M22 29 C22 29 12 22.8 12 16.5 C12 13.5 14.4 11.5 17 11.5 C19 11.5 20.8 12.6 22 14.3 C23.2 12.6 25 11.5 27 11.5 C29.6 11.5 32 13.5 32 16.5 C32 22.8 22 29 22 29 Z" fill="#ffffff" />
+  </g>
+</svg>

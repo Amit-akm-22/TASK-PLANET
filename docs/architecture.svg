@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="TaskPlanet Architecture Flow">
+  <defs>
+    <linearGradient id="nodeBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" /><stop offset="100%" stop-color="#087cf0" />
+    </linearGradient>
+    <linearGradient id="nodeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" /><stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="nodeGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" /><stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="nodePurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" /><stop offset="100%" stop-color="#3730a3" />
+    </linearGradient>
+    <filter id="nodeShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.2" />
+    </filter>
+    <style>
+      .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; font-weight: 800; fill: #ffffff; }
+      .sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #e2e8f0; }
+      .wireLabel { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; fill: #64748b; }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      .wire { stroke: #94a3b8; stroke-width: 2.2; stroke-dasharray: 6 6; fill: none; animation: dashFlow 1.2s linear infinite; }
+    </style>
+  </defs>
+
+  <!-- Connection Paths -->
+  <path id="p1" d="M210 78 H312" class="wire" />
+  <path id="p2" d="M512 64 C562 64, 574 44, 628 44" class="wire" />
+  <path id="p3" d="M512 92 C562 92, 574 112, 628 112" class="wire" />
+
+  <!-- Animated Data Packets -->
+  <circle r="4.5" fill="#087cf0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M210 78 H312" />
+  </circle>
+  <circle r="4.5" fill="#10b981">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M512 64 C562 64, 574 44, 628 44" />
+  </circle>
+  <circle r="4.5" fill="#6366f1">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M512 92 C562 92, 574 112, 628 112" />
+  </circle>
+
+  <text x="261" y="68" text-anchor="middle" class="wireLabel">Axios + Cookie</text>
+  <text x="570" y="36" text-anchor="middle" class="wireLabel">Mongoose</text>
+  <text x="570" y="130" text-anchor="middle" class="wireLabel">Stream</text>
+
+  <!-- Node 1: React Client -->
+  <g transform="translate(24, 34)" filter="url(#nodeShadow)">
+    <rect x="0" y="5" width="186" height="86" rx="16" fill="#0369a1" />
+    <rect x="0" y="0" width="186" height="86" rx="16" fill="url(#nodeBlue)" />
+    <text x="93" y="36" text-anchor="middle" class="title">React 18 + Vite</text>
+    <text x="93" y="56" text-anchor="middle" class="sub">440px Shell • Optimistic UI</text>
+  </g>
+
+  <!-- Node 2: Express API -->
+  <g transform="translate(314, 30)" filter="url(#nodeShadow)">
+    <rect x="0" y="5" width="198" height="94" rx="16" fill="#020617" />
+    <rect x="0" y="0" width="198" height="94" rx="16" fill="url(#nodeDark)" stroke="#334155" />
+    <text x="99" y="36" text-anchor="middle" class="title">Express REST API</text>
+    <text x="99" y="56" text-anchor="middle" class="sub">JWT • Multer • Rate Limit</text>
+    <text x="99" y="73" text-anchor="middle" class="sub">/api/auth • /users • /posts</text>
+  </g>
+
+  <!-- Node 3: MongoDB -->
+  <g transform="translate(630, 14)" filter="url(#nodeShadow)">
+    <rect x="0" y="4" width="226" height="58" rx="14" fill="#064e3b" />
+    <rect x="0" y="0" width="226" height="58" rx="14" fill="url(#nodeGreen)" />
+    <text x="113" y="26" text-anchor="middle" class="title">MongoDB Atlas</text>
+    <text x="113" y="44" text-anchor="middle" class="sub">users &amp; posts collections</text>
+  </g>
+
+  <!-- Node 4: Cloudinary -->
+  <g transform="translate(630, 84)" filter="url(#nodeShadow)">
+    <rect x="0" y="4" width="226" height="58" rx="14" fill="#1e1b4b" />
+    <rect x="0" y="0" width="226" height="58" rx="14" fill="url(#nodePurple)" />
+    <text x="113" y="26" text-anchor="middle" class="title">Cloudinary CDN</text>
+    <text x="113" y="44" text-anchor="middle" class="sub">Post &amp; Avatar Media</text>
+  </g>
+</svg>

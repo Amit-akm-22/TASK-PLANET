@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Auth Icon">
+  <defs>
+    <linearGradient id="gAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" /><stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <style>
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+      .ico { animation: float 3s ease-in-out infinite; }
+    </style>
+  </defs>
+  <g class="ico">
+    <rect x="2" y="5" width="40" height="36" rx="12" fill="#92400e" />
+    <rect x="2" y="2" width="40" height="36" rx="12" fill="url(#gAuth)" />
+    <path d="M22 9 L31 13 V20 C31 26 27 30 22 32 C17 30 13 26 13 20 V13 Z" fill="#ffffff" />
+    <path d="M18.5 20.5 L21 23 L26 17.5" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
